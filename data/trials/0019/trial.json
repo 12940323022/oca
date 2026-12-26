@@ -1,0 +1,316 @@
+{
+ "trial": 19,
+ "film": "g/0019.gif",
+ "object": {
+  "name": "bookcase",
+  "title": "Tall bookcase with a glazed door",
+  "source": {
+   "collection": "ArtVIP",
+   "id": "Articulated_objects/Ikea_furniture/HEMNES_Glass_door_cabinet_with_3_drawers_grey_green_light_brown_stained_90x197cm/model_HEMNES_Glass_door_cabinet_with_3_drawers_grey_green_light_brown_stained_90x197cm.usd",
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/datasets/X-Humanoid/ArtVIP"
+  },
+  "changes": "converted for the simulator; masses, friction, damping, springs, latches and sometimes scale, limits or extra joints were set for this trial",
+  "base_xyz_m": [0.0, 0.0, 0.0],
+  "base_yaw_deg": 0,
+  "contact_friction": 0.6,
+  "links": [
+   {
+    "link": "base",
+    "parent": null,
+    "mass_kg": 38.2019529,
+    "com_m": [-0.00651485893, -0.00958379265, 1.02136579],
+    "inertia_kgm2": [13.673078, -0.0505458262, 0.133625773, 16.5905774, -0.0893484853, 4.00382529],
+    "joint": {
+     "name": "world_joint",
+     "type": "fixed",
+     "origin_xyz_m": [1.77770853e-05, -0.00130078682, -0.0],
+     "origin_quat_xyzw": [0.0, 0.0, 0.0, 1.0]
+    }
+   },
+   {
+    "link": "door1_57",
+    "parent": "base",
+    "mass_kg": 4.5,
+    "com_m": [-0.194089503, 0.00875862524, 0.000216295291],
+    "inertia_kgm2": [0.53544589, -0.000148502929, 1.02558929e-06, 0.621596307, 1.37715156e-07, 0.0863152836],
+    "joint": {
+     "name": "RevoluteJoint_right",
+     "type": "revolute",
+     "origin_xyz_m": [0.397033215, -0.159257799, 1.36300004],
+     "origin_quat_xyzw": [0.0, 0.0, 0.0, 1.0],
+     "axis": [0.0, 0.0, 1.0],
+     "limits": [0.0, 1.57079633],
+     "coulomb_friction": 0.2,
+     "viscous_damping": 0.15,
+     "armature": 0.001,
+     "limit_stiffness": 2000.0,
+     "limit_damping": 5.0
+    }
+   }
+  ],
+  "mechanism": [
+   {
+    "type": "catch",
+    "joint": "RevoluteJoint_right",
+    "force": 3.0,
+    "width": 0.02
+   }
+  ]
+ },
+ "task": {
+  "main_joint": "RevoluteJoint_right",
+  "opening_direction": 1,
+  "closed_at": 0.0,
+  "must_open_by": 1.3,
+  "counts_as_closed_within": 0.03
+ },
+ "scenery": {
+  "floor": true,
+  "boxes": [
+   {
+    "center_m": [0, 0.252, 1.25],
+    "half_size_m": [1.1, 0.06, 1.25],
+    "yaw_deg": 0.0,
+    "friction": 0.6
+   }
+  ]
+ },
+ "embodiment": {
+  "robot": "vega_wuji",
+  "model": "data/robots/vega_wuji.json",
+  "base": {
+   "x_m": 0.1,
+   "y_m": -0.85,
+   "yaw_deg": 90,
+   "lift_m": 0,
+   "lean_rad": 0.0
+  },
+  "start_pose_rad": {
+   "right_arm": [2.064, -0.747, -0.034, -2.943, -0.462, 0.612, -0.464],
+   "left_arm": [2.064, 0.747, 0.034, -2.943, 0.462, 0.612, 0.464],
+   "right_hand": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+   "left_hand": [-1.29100001, 0.0, -1.57000005, -1.57000005, -1.57000005, 0.0, -2.0940001, -1.57000005, -1.57000005, 0.0, -2.0940001, -1.57000005, -1.57000005, 0.0, -2.0940001, -1.57000005, -1.57000005, 0.0, -2.0940001, -1.57000005]
+  },
+  "known_fault": "The 15 bending joints of the left hand did not follow the program: the simulation held their command at one value beyond the lower limit, so these fingers stayed pushed back against their stops. See FORMAT.md."
+ },
+ "recording": {
+  "file": "motion.npz",
+  "rate_hz": 30,
+  "frames": 519,
+  "duration_s": 17.3,
+  "max_open": 1.4464,
+  "peak_force_N": 15.58,
+  "kinematics_check": {
+   "robot_mm": 0.0005,
+   "robot_deg": 0.0,
+   "object_mm": 0.0001,
+   "object_deg": 0.0
+  }
+ },
+ "random_draws": {
+  "passed": "20/20",
+  "episodes": [
+   {
+    "seed": 12369,
+    "success": true,
+    "time_s": 17.23,
+    "max_open": 1.446,
+    "object_shift_m": [0.00149525608, -0.0178542805, -0.00340620677],
+    "object_yaw_rad": 0.0195856953,
+    "contact_friction_factor": 0.820691722,
+    "joint_friction_factor": 0.974242009
+   },
+   {
+    "seed": 13876,
+    "success": true,
+    "time_s": 17.37,
+    "max_open": 1.4468,
+    "object_shift_m": [0.00923915985, 0.00601970064, 0.000441690052],
+    "object_yaw_rad": -0.0494556746,
+    "contact_friction_factor": 1.15376735,
+    "joint_friction_factor": 1.05554906
+   },
+   {
+    "seed": 14053,
+    "success": true,
+    "time_s": 17.37,
+    "max_open": 1.445,
+    "object_shift_m": [0.00133346346, -0.0127757072, 0.00882576813],
+    "object_yaw_rad": 0.0425126672,
+    "contact_friction_factor": 0.856063183,
+    "joint_friction_factor": 1.12771319
+   },
+   {
+    "seed": 22527,
+    "success": true,
+    "time_s": 17.43,
+    "max_open": 1.4462,
+    "object_shift_m": [0.00893649195, 0.0053212106, 0.00845334894],
+    "object_yaw_rad": 0.043482175,
+    "contact_friction_factor": 1.02280983,
+    "joint_friction_factor": 0.856870871
+   },
+   {
+    "seed": 24888,
+    "success": true,
+    "time_s": 17.53,
+    "max_open": 1.4468,
+    "object_shift_m": [-0.0161521923, -0.000834208419, 0.00936174084],
+    "object_yaw_rad": -0.0227059271,
+    "contact_friction_factor": 1.20937146,
+    "joint_friction_factor": 1.14195566
+   },
+   {
+    "seed": 28850,
+    "success": true,
+    "time_s": 17.27,
+    "max_open": 1.445,
+    "object_shift_m": [-0.00402936731, -0.0174426026, -0.00256835813],
+    "object_yaw_rad": 0.0500006483,
+    "contact_friction_factor": 0.867932152,
+    "joint_friction_factor": 1.08288253
+   },
+   {
+    "seed": 31034,
+    "success": true,
+    "time_s": 17.27,
+    "max_open": 1.4464,
+    "object_shift_m": [0.0100285789, 0.00841442801, -0.00696151993],
+    "object_yaw_rad": -0.0145954669,
+    "contact_friction_factor": 1.10973828,
+    "joint_friction_factor": 1.19119636
+   },
+   {
+    "seed": 32585,
+    "success": true,
+    "time_s": 17.27,
+    "max_open": 1.4467,
+    "object_shift_m": [0.00698365934, 0.011610275, -0.00331195779],
+    "object_yaw_rad": -0.0371497309,
+    "contact_friction_factor": 1.05705985,
+    "joint_friction_factor": 1.2613333
+   },
+   {
+    "seed": 37779,
+    "success": true,
+    "time_s": 17.5,
+    "max_open": 1.4474,
+    "object_shift_m": [-0.0195376295, 0.00982365088, -0.008203107],
+    "object_yaw_rad": -0.0690314254,
+    "contact_friction_factor": 1.21798013,
+    "joint_friction_factor": 0.873330966
+   },
+   {
+    "seed": 39319,
+    "success": true,
+    "time_s": 17.47,
+    "max_open": 1.4469,
+    "object_shift_m": [-0.019910934, 0.00839113241, 0.00138275921],
+    "object_yaw_rad": -0.0195288154,
+    "contact_friction_factor": 1.18524868,
+    "joint_friction_factor": 0.959106952
+   },
+   {
+    "seed": 48532,
+    "success": true,
+    "time_s": 17.13,
+    "max_open": 1.4462,
+    "object_shift_m": [-0.0114187354, -0.0188096514, -0.0099593654],
+    "object_yaw_rad": 0.0281689524,
+    "contact_friction_factor": 0.953739908,
+    "joint_friction_factor": 0.940398737
+   },
+   {
+    "seed": 54304,
+    "success": true,
+    "time_s": 17.27,
+    "max_open": 1.4452,
+    "object_shift_m": [0.0116927868, -0.00996304834, 0.00519180876],
+    "object_yaw_rad": 0.025471674,
+    "contact_friction_factor": 1.06699592,
+    "joint_friction_factor": 1.21157897
+   },
+   {
+    "seed": 54807,
+    "success": true,
+    "time_s": 17.2,
+    "max_open": 1.4464,
+    "object_shift_m": [0.0113551796, -0.00425613339, -0.00848185393],
+    "object_yaw_rad": -0.0177231203,
+    "contact_friction_factor": 0.940757963,
+    "joint_friction_factor": 0.95551425
+   },
+   {
+    "seed": 59606,
+    "success": true,
+    "time_s": 17.27,
+    "max_open": 1.4435,
+    "object_shift_m": [0.008783228, 0.0160358228, -0.00708284776],
+    "object_yaw_rad": 0.0626144094,
+    "contact_friction_factor": 0.955485821,
+    "joint_friction_factor": 0.897919608
+   },
+   {
+    "seed": 61246,
+    "success": true,
+    "time_s": 17.43,
+    "max_open": 1.4463,
+    "object_shift_m": [-0.0109062183, -0.00570922212, 0.0059296572],
+    "object_yaw_rad": -0.00278209604,
+    "contact_friction_factor": 0.889192661,
+    "joint_friction_factor": 1.27270138
+   },
+   {
+    "seed": 71878,
+    "success": true,
+    "time_s": 17.27,
+    "max_open": 1.4463,
+    "object_shift_m": [-0.00149401626, 0.000300925337, -0.00651248726],
+    "object_yaw_rad": 0.00986206221,
+    "contact_friction_factor": 1.01536389,
+    "joint_friction_factor": 1.09183734
+   },
+   {
+    "seed": 78764,
+    "success": true,
+    "time_s": 17.3,
+    "max_open": 1.4459,
+    "object_shift_m": [0.0133983772, -0.00392348786, 0.00313830738],
+    "object_yaw_rad": 0.0326138835,
+    "contact_friction_factor": 1.13710181,
+    "joint_friction_factor": 0.784765456
+   },
+   {
+    "seed": 86134,
+    "success": true,
+    "time_s": 17.47,
+    "max_open": 1.4468,
+    "object_shift_m": [-0.0156707319, -0.0175309476, 0.00334533802],
+    "object_yaw_rad": -0.0204748762,
+    "contact_friction_factor": 0.868731423,
+    "joint_friction_factor": 0.843388448
+   },
+   {
+    "seed": 98688,
+    "success": true,
+    "time_s": 17.47,
+    "max_open": 1.4467,
+    "object_shift_m": [-0.00784970723, -0.00680123611, 0.00971012767],
+    "object_yaw_rad": -0.0482011562,
+    "contact_friction_factor": 1.12119498,
+    "joint_friction_factor": 1.11209793
+   },
+   {
+    "seed": 99336,
+    "success": true,
+    "time_s": 17.43,
+    "max_open": 1.4469,
+    "object_shift_m": [-0.0126966953, -0.00367422628, 0.00521589668],
+    "object_yaw_rad": -0.03699289,
+    "contact_friction_factor": 0.972600793,
+    "joint_friction_factor": 0.94423285
+   }
+  ]
+ }
+}
